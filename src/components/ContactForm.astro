@@ -11,11 +11,11 @@ const { defaultPlan = '' } = Astro.props;
 
 <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-card sm:p-8">
   <div class="mb-6 border-b border-slate-100 pb-5">
-    <h2 class="text-xl font-bold tracking-tight text-navy sm:text-2xl">
+    <h2 class="text-xl font-bold tracking-tight text-slate-deep sm:text-2xl">
       Book Support or Request a Callback
     </h2>
     <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
-      Describe your issue briefly—no passwords, SSH keys, or client secrets. Clicking the button opens WhatsApp with your formatted summary ready to send.
+      Describe your issue briefly—no passwords, SSH keys, or client secrets. Submitting opens WhatsApp with your formatted summary ready to send.
     </p>
   </div>
 
@@ -32,7 +32,7 @@ const { defaultPlan = '' } = Astro.props;
           required
           autocomplete="name"
           placeholder="e.g., Arjun Mehta"
-          class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-navy placeholder:text-slate-400 transition-colors focus:border-electric focus:ring-2 focus:ring-electric/20 focus:outline-none"
+          class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-deep placeholder:text-slate-400 transition-colors focus:border-emerald-live focus:ring-2 focus:ring-emerald-live/20 focus:outline-none"
         />
       </div>
 
@@ -47,7 +47,7 @@ const { defaultPlan = '' } = Astro.props;
           required
           autocomplete="email"
           placeholder="you@example.com or phone"
-          class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-navy placeholder:text-slate-400 transition-colors focus:border-electric focus:ring-2 focus:ring-electric/20 focus:outline-none"
+          class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-deep placeholder:text-slate-400 transition-colors focus:border-emerald-live focus:ring-2 focus:ring-emerald-live/20 focus:outline-none"
         />
       </div>
     </div>
@@ -61,7 +61,7 @@ const { defaultPlan = '' } = Astro.props;
           id="inquiry-stack"
           name="stack"
           required
-          class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-navy transition-colors focus:border-electric focus:ring-2 focus:ring-electric/20 focus:outline-none"
+          class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-deep transition-colors focus:border-emerald-live focus:ring-2 focus:ring-emerald-live/20 focus:outline-none"
         >
           <option value="" disabled selected>Select primary stack</option>
           {TECH_STACK_OPTIONS.map((option) => (
@@ -78,7 +78,7 @@ const { defaultPlan = '' } = Astro.props;
           id="inquiry-shift"
           name="shift"
           required
-          class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-navy transition-colors focus:border-electric focus:ring-2 focus:ring-electric/20 focus:outline-none"
+          class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-deep transition-colors focus:border-emerald-live focus:ring-2 focus:ring-emerald-live/20 focus:outline-none"
         >
           <option value="" disabled selected>Select shift window</option>
           {SHIFT_TIMING_OPTIONS.map((option) => (
@@ -95,12 +95,12 @@ const { defaultPlan = '' } = Astro.props;
       <select
         id="inquiry-plan"
         name="plan"
-        class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-navy transition-colors focus:border-electric focus:ring-2 focus:ring-electric/20 focus:outline-none"
+        class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-deep transition-colors focus:border-emerald-live focus:ring-2 focus:ring-emerald-live/20 focus:outline-none"
       >
         <option value="Not sure yet">Not sure yet — recommend best fit</option>
-        <option value="Hourly On-Demand Support">Hourly On-Demand Support</option>
-        <option value="Weekly Sprint Support">Weekly Sprint Support</option>
-        <option value="Monthly Dedicated Job Support">Monthly Dedicated Job Support</option>
+        <option value="Hourly On-Demand">Hourly On-Demand</option>
+        <option value="Weekly Sprint">Weekly Sprint</option>
+        <option value="Monthly Dedicated">Monthly Dedicated</option>
       </select>
     </div>
 
@@ -109,7 +109,7 @@ const { defaultPlan = '' } = Astro.props;
         <label for="inquiry-summary" class="block text-sm font-medium text-slate-800">
           Issue Summary <span class="text-red-600" aria-hidden="true">*</span>
         </label>
-        <span class="text-xs text-slate-500">Do not paste credentials or tokens</span>
+        <span class="font-mono text-[11px] text-slate-500">No credentials or tokens</span>
       </div>
       <textarea
         id="inquiry-summary"
@@ -117,7 +117,7 @@ const { defaultPlan = '' } = Astro.props;
         required
         rows="4"
         placeholder="Briefly share the error message, environment (e.g., RHEL 9 / EKS / AWS EC2), and what you have already tried..."
-        class="w-full resize-y rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm leading-relaxed text-navy placeholder:text-slate-400 transition-colors focus:border-electric focus:ring-2 focus:ring-electric/20 focus:outline-none"
+        class="w-full resize-y rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm leading-relaxed text-slate-deep placeholder:text-slate-400 transition-colors focus:border-emerald-live focus:ring-2 focus:ring-emerald-live/20 focus:outline-none"
       ></textarea>
     </div>
 
@@ -127,25 +127,25 @@ const { defaultPlan = '' } = Astro.props;
       <button
         type="submit"
         id="inquiry-submit-whatsapp"
-        class="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-electric px-5 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-electric-hover cursor-pointer"
+        class="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-emerald-live px-5 py-3 text-sm font-bold text-slate-950 shadow-subtle transition-colors hover:bg-emerald-dark hover:text-white cursor-pointer"
       >
-        <Icon name="message" class="h-4 w-4" />
+        <Icon name="whatsapp" class="h-4 w-4" />
         Send via WhatsApp
       </button>
 
       <button
         type="button"
         id="inquiry-email-fallback"
-        class="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 cursor-pointer"
+        class="inline-flex items-center justify-center gap-2 rounded-lg bg-slate-deep px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-surface cursor-pointer"
       >
-        <Icon name="mail" class="h-4 w-4 text-slate-500" />
+        <Icon name="mail" class="h-4 w-4 text-slate-300" />
         Send via Email
       </button>
     </div>
 
     <p class="flex items-center gap-1.5 text-xs text-slate-500">
-      <Icon name="lock" class="h-3.5 w-3.5 shrink-0 text-emerald-600" />
-      Your inquiry is formatted locally in your browser. Zero tracking cookies or server-side form storage.
+      <Icon name="lock" class="h-3.5 w-3.5 shrink-0 text-emerald-dark" />
+      Formatted locally in your browser. Zero tracking cookies or server-side form storage.
     </p>
   </form>
 
@@ -156,14 +156,14 @@ const { defaultPlan = '' } = Astro.props;
     aria-live="polite"
   >
     <div class="flex items-start gap-3">
-      <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-brand text-white">
+      <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-live text-slate-950">
         <Icon name="check" class="h-3.5 w-3.5" />
       </span>
       <div class="min-w-0 flex-1">
-        <p class="font-semibold text-navy" id="inquiry-confirmation-title">Request formatted and ready</p>
+        <p class="font-semibold text-slate-deep" id="inquiry-confirmation-title">Request formatted and ready</p>
         <p class="mt-1 text-slate-600">
-          If your WhatsApp app or browser tab did not open automatically, copy the formatted summary below or email us directly at
-          <a href={`mailto:${SITE.email}`} class="font-medium text-electric underline hover:text-electric-hover">{SITE.email}</a>.
+          If WhatsApp did not open automatically, copy the formatted summary below or email us directly at
+          <a href={`mailto:${SITE.email}`} class="font-medium text-emerald-dark underline hover:text-slate-deep">{SITE.email}</a>.
         </p>
         <pre
           id="inquiry-preview-text"
@@ -205,19 +205,31 @@ const { defaultPlan = '' } = Astro.props;
   const emailBtn = document.getElementById('inquiry-email-fallback');
   const emailDirect = document.getElementById('inquiry-email-direct') as HTMLAnchorElement | null;
   const planSelect = document.getElementById('inquiry-plan') as HTMLSelectElement | null;
+  const stackSelect = document.getElementById('inquiry-stack') as HTMLSelectElement | null;
+  const shiftSelect = document.getElementById('inquiry-shift') as HTMLSelectElement | null;
 
-  // Pre-select support plan from URL query param (?plan=hourly|weekly|monthly)
+  // Pre-select fields from query params (?plan=hourly|weekly|monthly&stack=...&shift=...)
   const params = new URLSearchParams(window.location.search);
   const planParam = params.get('plan')?.toLowerCase();
   if (planSelect && planParam) {
     const map: Record<string, string> = {
-      hourly: 'Hourly On-Demand Support',
-      weekly: 'Weekly Sprint Support',
-      monthly: 'Monthly Dedicated Job Support',
+      hourly: 'Hourly On-Demand',
+      weekly: 'Weekly Sprint',
+      monthly: 'Monthly Dedicated',
     };
     if (map[planParam]) {
       planSelect.value = map[planParam];
     }
+  }
+  const stackParam = params.get('stack');
+  if (stackSelect && stackParam) {
+    const hasMatch = Array.from(stackSelect.options).some((opt) => opt.value === stackParam);
+    if (hasMatch) stackSelect.value = stackParam;
+  }
+  const shiftParam = params.get('shift');
+  if (shiftSelect && shiftParam) {
+    const hasMatch = Array.from(shiftSelect.options).some((opt) => opt.value === shiftParam);
+    if (hasMatch) shiftSelect.value = shiftParam;
   }
 
   let lastFormattedMessage = '';
@@ -261,7 +273,7 @@ const { defaultPlan = '' } = Astro.props;
     }
 
     const lines = [
-      'Linuxjobsupport — Support Request',
+      'LinuxJobSupport — Support Request',
       '--------------------------------',
       `Name: ${name}`,
       `Email / Phone: ${contact}`,
@@ -312,7 +324,7 @@ const { defaultPlan = '' } = Astro.props;
     if (!lastFormattedMessage) return;
     try {
       await navigator.clipboard.writeText(lastFormattedMessage);
-      if (copyLabel) copyLabel.textContent = 'Copied';
+      if (copyLabel) copyLabel.textContent = 'Copied!';
       setTimeout(() => {
         if (copyLabel) copyLabel.textContent = 'Copy Message';
       }, 2000);

@@ -1,0 +1,126 @@
+---
+import { QUICK_FIXES } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<section id="quick-fixes" class="scroll-mt-20 border-b border-slate-200 bg-white py-16 sm:py-22">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      <div class="max-w-2xl">
+        <p class="font-mono text-xs font-semibold tracking-widest text-emerald-dark uppercase">
+          Real-Time Linux Troubleshooting
+        </p>
+        <h2 class="mt-2.5 text-2xl font-bold tracking-tight text-slate-deep sm:text-3xl">
+          Emergency quick-fix commands you can run right now
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-slate-600">
+          Copy the diagnostic command for your active incident—and if the output still looks unclear, open a live screen-share session directly.
+        </p>
+      </div>
+      <a
+        href="/services/"
+        class="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-slate-deep transition-colors hover:text-emerald-dark"
+      >
+        Explore all 6 tracks
+        <Icon name="arrow-right" class="h-4 w-4" />
+      </a>
+    </div>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3" data-quick-fixes-grid>
+      {QUICK_FIXES.map((fix) => (
+        <article class="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-canvas shadow-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:bg-white hover:shadow-card-hover">
+          <!-- Card Header -->
+          <div class="p-5 pb-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-[10.5px] font-semibold text-slate-700">
+                {fix.badge}
+              </span>
+              <span class="font-mono text-[10px] text-slate-400">bash</span>
+            </div>
+            <h3 class="mt-3 text-[16px] font-bold tracking-tight text-slate-deep">
+              {fix.title}
+            </h3>
+            <p class="mt-1.5 text-[13.5px] leading-relaxed text-slate-600">
+              {fix.explanation}
+            </p>
+          </div>
+
+          <!-- Deep Slate Terminal Snippet -->
+          <div class="mx-4 overflow-hidden rounded-lg bg-slate-deep ring-1 ring-slate-800">
+            <div class="flex items-center justify-between border-b border-slate-800/90 px-3 py-1.5">
+              <div class="flex items-center gap-1.5" aria-hidden="true">
+                <span class="h-2 w-2 rounded-full bg-slate-700"></span>
+                <span class="h-2 w-2 rounded-full bg-slate-700"></span>
+                <span class="h-2 w-2 rounded-full bg-emerald-live/70"></span>
+              </div>
+              <button
+                type="button"
+                data-copy-cmd={fix.command}
+                aria-label={`Copy command for ${fix.title}`}
+                class="inline-flex items-center gap-1.5 rounded bg-slate-surface px-2 py-0.5 font-mono text-[11px] font-medium text-slate-200 transition-colors hover:bg-emerald-live hover:text-slate-950 cursor-pointer"
+              >
+                <Icon name="copy" class="h-3 w-3" />
+                <span data-copy-label>Copy</span>
+              </button>
+            </div>
+            <div class="clean-scroll overflow-x-auto px-3.5 py-3">
+              <code class="block whitespace-pre font-mono text-[12px] leading-relaxed text-slate-100">
+                <span class="select-none text-emerald-400">$ </span>{fix.command}
+              </code>
+            </div>
+          </div>
+
+          <!-- Live WhatsApp Escalation Link -->
+          <div class="mt-auto px-5 pt-4 pb-5">
+            <button
+              type="button"
+              data-quickfix-wa={fix.whatsappTopic}
+              class="inline-flex items-center gap-1 text-[13px] font-semibold text-emerald-dark transition-colors hover:text-slate-deep cursor-pointer text-left"
+            >
+              <span>Need help fixing this live? Ask on WhatsApp &rarr;</span>
+            </button>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { openWhatsAppChat } from '../scripts/whatsapp';
+
+  const grid = document.querySelector('[data-quick-fixes-grid]');
+  if (grid) {
+    grid.querySelectorAll<HTMLButtonElement>('[data-copy-cmd]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const cmd = btn.dataset.copyCmd ?? '';
+        const label = btn.querySelector('[data-copy-label]');
+        try {
+          await navigator.clipboard.writeText(cmd);
+          if (label) label.textContent = 'Copied!';
+          btn.classList.add('bg-emerald-live', 'text-slate-950');
+          btn.classList.remove('bg-slate-surface', 'text-slate-200');
+          setTimeout(() => {
+            if (label) label.textContent = 'Copy';
+            btn.classList.remove('bg-emerald-live', 'text-slate-950');
+            btn.classList.add('bg-slate-surface', 'text-slate-200');
+          }, 1800);
+        } catch {
+          if (label) label.textContent = 'Select cmd';
+          setTimeout(() => {
+            if (label) label.textContent = 'Copy';
+          }, 1800);
+        }
+      });
+    });
+
+    grid.querySelectorAll<HTMLButtonElement>('[data-quickfix-wa]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const topic = btn.dataset.quickfixWa ?? 'Linux production issue';
+        openWhatsAppChat(
+          `Hi LinuxJobSupport, I'm troubleshooting: ${topic}. Can we jump on a live screen-share session?`
+        );
+      });
+    });
+  }
+</script>

@@ -10,38 +10,35 @@ const isActive = (href: string) => {
 };
 ---
 
-<header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+<header class="sticky top-0 z-50 border-b border-slate-200/90 bg-white/90 backdrop-blur-md">
+  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+    <!-- Brand -->
     <a
       href="/"
-      class="flex items-center gap-2.5 text-navy transition-opacity hover:opacity-90"
+      class="flex shrink-0 items-center gap-2.5 text-slate-deep transition-opacity hover:opacity-90"
       aria-label={`${SITE.name} Home`}
     >
-      <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-navy shadow-xs">
-        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M5 7l6 5-6 5" stroke="#10B981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M13 17h6" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" />
+      <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-deep shadow-subtle ring-1 ring-slate-800/10">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 7l6 5-6 5" stroke="#10B981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M13 17h6" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" />
         </svg>
       </span>
-      <span class="flex flex-col leading-none">
-        <span class="text-[15px] font-bold tracking-tight text-navy">
-          Linux<span class="text-electric">jobsupport</span>
-        </span>
-        <span class="mt-0.5 font-mono text-[10px] font-medium tracking-wider text-slate-500 uppercase">
-          Linux · Cloud · DevOps
-        </span>
+      <span class="text-[15px] font-bold tracking-tight text-slate-deep">
+        Linux<span class="text-emerald-dark">Job</span>Support
       </span>
     </a>
 
-    <nav class="hidden items-center gap-1 md:flex" aria-label="Main navigation">
+    <!-- Desktop Navigation -->
+    <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Main navigation">
       {NAV_ITEMS.map((item) => (
         <a
           href={item.href}
           class:list={[
-            'rounded-md px-3.5 py-2 text-sm font-medium transition-colors',
+            'rounded-md px-3 py-1.5 text-[13.5px] font-medium whitespace-nowrap transition-colors',
             isActive(item.href)
-              ? 'bg-slate-100 text-navy'
-              : 'text-slate-600 hover:bg-slate-50 hover:text-navy',
+              ? 'bg-slate-100 text-slate-deep'
+              : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-deep',
           ]}
           aria-current={isActive(item.href) ? 'page' : undefined}
         >
@@ -50,64 +47,104 @@ const isActive = (href: string) => {
       ))}
     </nav>
 
-    <div class="hidden items-center gap-3 md:flex">
-      <a
-        href="/contact/"
-        class="inline-flex items-center gap-1.5 rounded-lg bg-electric px-4 py-2 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-electric-hover"
+    <!-- Desktop Live Status & WhatsApp CTA -->
+    <div class="hidden items-center gap-2.5 lg:flex">
+      <span class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-[11px] font-medium whitespace-nowrap text-emerald-800">
+        <span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-live opacity-75"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-live"></span>
+        </span>
+        Available Now: IST · UK · US
+      </span>
+
+      <button
+        type="button"
+        id="navbar-whatsapp-btn"
+        class="inline-flex items-center gap-1.5 rounded-lg bg-slate-deep px-3.5 py-2 text-[13px] font-semibold whitespace-nowrap text-white shadow-subtle transition-colors hover:bg-emerald-dark cursor-pointer"
       >
-        Book Support
-        <Icon name="arrow-right" class="h-4 w-4" />
-      </a>
+        <Icon name="whatsapp" class="h-4 w-4 text-emerald-400" />
+        WhatsApp
+      </button>
     </div>
 
-    <button
-      id="mobile-menu-toggle"
-      type="button"
-      class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition-colors hover:bg-slate-100 md:hidden"
-      aria-label="Toggle navigation menu"
-      aria-expanded="false"
-      aria-controls="mobile-nav-drawer"
-    >
-      <span data-icon-open><Icon name="menu" class="h-5 w-5" /></span>
-      <span data-icon-close class="hidden"><Icon name="x" class="h-5 w-5" /></span>
-    </button>
+    <!-- Mobile Controls -->
+    <div class="flex items-center gap-2 lg:hidden">
+      <span class="hidden items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-mono text-[10px] font-medium text-emerald-800 sm:inline-flex">
+        <span class="relative flex h-1.5 w-1.5 shrink-0" aria-hidden="true">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-live opacity-75"></span>
+          <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-live"></span>
+        </span>
+        Live: IST · UK · US
+      </span>
+
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-100"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+      >
+        <span data-icon-open><Icon name="menu" class="h-5 w-5" /></span>
+        <span data-icon-close class="hidden"><Icon name="x" class="h-5 w-5" /></span>
+      </button>
+    </div>
   </div>
 
-  <div
-    id="mobile-nav-drawer"
-    class="hidden border-t border-slate-200 bg-white md:hidden"
-  >
-    <nav class="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-3 sm:px-6" aria-label="Mobile navigation">
-      {NAV_ITEMS.map((item) => (
-        <a
-          href={item.href}
-          class:list={[
-            'rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors',
-            isActive(item.href)
-              ? 'bg-slate-100 text-navy'
-              : 'text-slate-700 hover:bg-slate-50 hover:text-navy',
-          ]}
-          aria-current={isActive(item.href) ? 'page' : undefined}
-          data-mobile-nav-link
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-nav-drawer" class="hidden border-t border-slate-200 bg-white lg:hidden">
+    <div class="mx-auto max-w-7xl px-4 py-3 sm:px-6">
+      <div class="mb-3 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 font-mono text-[11px] font-medium text-emerald-800 sm:hidden">
+        <span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-live opacity-75"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-live"></span>
+        </span>
+        Available Now: IST · UK · US
+      </div>
+
+      <nav class="flex flex-col gap-0.5" aria-label="Mobile navigation">
+        {NAV_ITEMS.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              'rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors',
+              isActive(item.href)
+                ? 'bg-slate-100 text-slate-deep'
+                : 'text-slate-700 hover:bg-slate-50 hover:text-slate-deep',
+            ]}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            data-mobile-nav-link
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <div class="mt-3 grid grid-cols-1 gap-2 border-t border-slate-100 pt-3 pb-1 sm:grid-cols-2">
+        <button
+          type="button"
+          id="mobile-whatsapp-btn"
+          class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-live px-4 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-emerald-dark hover:text-white cursor-pointer"
         >
-          {item.label}
-        </a>
-      ))}
-      <div class="mt-2 border-t border-slate-100 pt-3 pb-1">
+          <Icon name="whatsapp" class="h-4 w-4" />
+          Chat on WhatsApp
+        </button>
         <a
           href="/contact/"
-          class="flex w-full items-center justify-center gap-2 rounded-lg bg-electric px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-electric-hover"
+          class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-slate-deep px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-surface"
           data-mobile-nav-link
         >
-          Book Instant Support Session
+          Book Support Call
           <Icon name="arrow-right" class="h-4 w-4" />
         </a>
       </div>
-    </nav>
+    </div>
   </div>
 </header>
 
 <script>
+  import { openWhatsAppChat } from '../scripts/whatsapp';
+
   const toggleBtn = document.getElementById('mobile-menu-toggle');
   const drawer = document.getElementById('mobile-nav-drawer');
   const openIcon = toggleBtn?.querySelector('[data-icon-open]');
@@ -136,4 +173,14 @@ const isActive = (href: string) => {
       toggleBtn.focus();
     }
   });
+
+  const handleWhatsApp = () => {
+    setOpen(false);
+    openWhatsAppChat(
+      'Hi LinuxJobSupport, I need 1-on-1 Linux / Cloud / DevOps job support. What is your next available slot?'
+    );
+  };
+
+  document.getElementById('navbar-whatsapp-btn')?.addEventListener('click', handleWhatsApp);
+  document.getElementById('mobile-whatsapp-btn')?.addEventListener('click', handleWhatsApp);
 </script>

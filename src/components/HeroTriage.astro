@@ -1,0 +1,193 @@
+---
+import { TRIAGE_STACKS, TRIAGE_URGENCIES } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<div
+  class="overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-term shadow-terminal"
+  data-ticket-triage
+>
+  <!-- Terminal Window Chrome -->
+  <div class="flex items-center justify-between border-b border-slate-800 bg-slate-deep px-4 py-3 sm:px-5">
+    <div class="flex items-center gap-2" aria-hidden="true">
+      <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+      <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+      <span class="h-2.5 w-2.5 rounded-full bg-emerald-live"></span>
+      <span class="ml-2 font-mono text-[11px] font-medium text-slate-400">quick-triage.sh</span>
+    </div>
+    <span class="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-medium text-emerald-400">
+      <span class="relative flex h-1.5 w-1.5" aria-hidden="true">
+        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-live opacity-75"></span>
+        <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-live"></span>
+      </span>
+      ~15m reply
+    </span>
+  </div>
+
+  <!-- Interactive Triage Controls -->
+  <div class="space-y-5 p-5 sm:p-6">
+    <div>
+      <h2 class="text-base font-bold tracking-tight text-white sm:text-lg">
+        Quick Ticket Triage
+      </h2>
+      <p class="mt-1 text-xs leading-relaxed text-slate-400 sm:text-[13px]">
+        Select your stack and urgency to route straight to a senior engineer.
+      </p>
+    </div>
+
+    <!-- Step 1: Tech Stack -->
+    <fieldset>
+      <legend class="mb-2.5 flex items-center justify-between font-mono text-[11px] font-medium tracking-wider text-slate-400 uppercase">
+        <span>1. Tech Stack</span>
+      </legend>
+      <div class="flex flex-wrap gap-2" role="radiogroup" aria-label="Select tech stack">
+        {TRIAGE_STACKS.map((stack, idx) => (
+          <button
+            type="button"
+            role="radio"
+            aria-checked={idx === 0 ? 'true' : 'false'}
+            data-triage-stack={stack.label}
+            data-triage-stack-contact={stack.contactValue}
+            class:list={[
+              'rounded-lg border px-3 py-1.5 font-mono text-xs font-medium transition-all cursor-pointer',
+              idx === 0
+                ? 'border-emerald-live bg-emerald-live/15 text-emerald-300 ring-1 ring-emerald-live/40'
+                : 'border-slate-700 bg-slate-surface/50 text-slate-300 hover:border-slate-500 hover:text-white',
+            ]}
+          >
+            {stack.label}
+          </button>
+        ))}
+      </div>
+    </fieldset>
+
+    <!-- Step 2: Urgency -->
+    <fieldset>
+      <legend class="mb-2.5 font-mono text-[11px] font-medium tracking-wider text-slate-400 uppercase">
+        <span>2. Urgency</span>
+      </legend>
+      <div class="grid gap-2 sm:grid-cols-3" role="radiogroup" aria-label="Select urgency">
+        {TRIAGE_URGENCIES.map((urgency, idx) => (
+          <button
+            type="button"
+            role="radio"
+            aria-checked={idx === 0 ? 'true' : 'false'}
+            data-triage-urgency={urgency.label}
+            data-triage-shift={urgency.shiftValue}
+            data-triage-plan={urgency.planValue}
+            class:list={[
+              'flex flex-col items-start rounded-lg border px-3 py-2.5 text-left transition-all cursor-pointer',
+              idx === 0
+                ? 'border-emerald-live bg-emerald-live/15 text-white ring-1 ring-emerald-live/40'
+                : 'border-slate-700 bg-slate-surface/50 text-slate-300 hover:border-slate-500 hover:text-white',
+            ]}
+          >
+            <span class="text-xs font-semibold">{urgency.label}</span>
+            <span class="mt-0.5 text-[10.5px] leading-snug text-slate-400">{urgency.note}</span>
+          </button>
+        ))}
+      </div>
+    </fieldset>
+
+    <!-- Live Formatted Preview Line -->
+    <div class="overflow-x-auto rounded-lg border border-slate-800 bg-slate-deep/90 px-3.5 py-2.5 font-mono text-[11.5px] text-slate-300 clean-scroll whitespace-nowrap">
+      <span class="select-none text-emerald-400">$ </span><span>route</span><span class="text-slate-500"> --stack=</span><span class="text-emerald-300" id="triage-preview-stack">{TRIAGE_STACKS[0].label}</span><span class="text-slate-500"> --urgency=</span><span class="text-white" id="triage-preview-urgency">"{TRIAGE_URGENCIES[0].label}"</span>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="flex flex-col gap-2.5 sm:flex-row">
+      <button
+        type="button"
+        id="triage-whatsapp-btn"
+        class="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-emerald-live px-4 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-emerald-dark hover:text-white cursor-pointer"
+      >
+        <Icon name="whatsapp" class="h-4 w-4" />
+        Chat on WhatsApp Now
+      </button>
+
+      <a
+        id="triage-book-link"
+        href={`/contact/?stack=${encodeURIComponent(TRIAGE_STACKS[0].contactValue)}&plan=${TRIAGE_URGENCIES[0].planValue}&shift=${encodeURIComponent(TRIAGE_URGENCIES[0].shiftValue)}`}
+        class="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-600 bg-slate-surface/70 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-slate-400 hover:bg-slate-surface"
+      >
+        Book Call
+        <Icon name="arrow-right" class="h-4 w-4" />
+      </a>
+    </div>
+
+    <p class="flex items-center gap-1.5 text-[11.5px] text-slate-400">
+      <Icon name="lock" class="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+      No passwords or SSH keys required. Screen-share mentoring only.
+    </p>
+  </div>
+</div>
+
+<script>
+  import { openWhatsAppChat } from '../scripts/whatsapp';
+
+  const root = document.querySelector('[data-ticket-triage]');
+  if (root) {
+    const stackBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-triage-stack]'));
+    const urgencyBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-triage-urgency]'));
+    const previewStack = document.getElementById('triage-preview-stack');
+    const previewUrgency = document.getElementById('triage-preview-urgency');
+    const whatsappBtn = document.getElementById('triage-whatsapp-btn');
+    const bookLink = document.getElementById('triage-book-link') as HTMLAnchorElement | null;
+
+    let selectedStack = stackBtns[0]?.dataset.triageStack ?? 'RHEL/Ubuntu';
+    let selectedStackContact = stackBtns[0]?.dataset.triageStackContact ?? 'RHEL / CentOS / Rocky / AlmaLinux';
+    let selectedUrgency = urgencyBtns[0]?.dataset.triageUrgency ?? 'Urgent Live Ticket';
+    let selectedShift = urgencyBtns[0]?.dataset.triageShift ?? 'Immediate / Urgent P1 Triage';
+    let selectedPlan = urgencyBtns[0]?.dataset.triagePlan ?? 'hourly';
+
+    const updateUI = () => {
+      if (previewStack) previewStack.textContent = selectedStack;
+      if (previewUrgency) previewUrgency.textContent = `"${selectedUrgency}"`;
+      if (bookLink) {
+        bookLink.href = `/contact/?stack=${encodeURIComponent(selectedStackContact)}&plan=${encodeURIComponent(selectedPlan)}&shift=${encodeURIComponent(selectedShift)}`;
+      }
+    };
+
+    stackBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedStack = btn.dataset.triageStack ?? selectedStack;
+        selectedStackContact = btn.dataset.triageStackContact ?? selectedStackContact;
+        stackBtns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-checked', String(active));
+          b.className = active
+            ? 'rounded-lg border px-3 py-1.5 font-mono text-xs font-medium transition-all cursor-pointer border-emerald-live bg-emerald-live/15 text-emerald-300 ring-1 ring-emerald-live/40'
+            : 'rounded-lg border px-3 py-1.5 font-mono text-xs font-medium transition-all cursor-pointer border-slate-700 bg-slate-surface/50 text-slate-300 hover:border-slate-500 hover:text-white';
+        });
+        updateUI();
+      });
+    });
+
+    urgencyBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedUrgency = btn.dataset.triageUrgency ?? selectedUrgency;
+        selectedShift = btn.dataset.triageShift ?? selectedShift;
+        selectedPlan = btn.dataset.triagePlan ?? selectedPlan;
+        urgencyBtns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-checked', String(active));
+          b.className = active
+            ? 'flex flex-col items-start rounded-lg border px-3 py-2.5 text-left transition-all cursor-pointer border-emerald-live bg-emerald-live/15 text-white ring-1 ring-emerald-live/40'
+            : 'flex flex-col items-start rounded-lg border px-3 py-2.5 text-left transition-all cursor-pointer border-slate-700 bg-slate-surface/50 text-slate-300 hover:border-slate-500 hover:text-white';
+        });
+        updateUI();
+      });
+    });
+
+    whatsappBtn?.addEventListener('click', () => {
+      const msg = [
+        'Hi LinuxJobSupport, I need 1-on-1 help:',
+        `• Tech Stack: ${selectedStack}`,
+        `• Urgency: ${selectedUrgency}`,
+        '',
+        'Issue details: ',
+      ].join('\n');
+      openWhatsAppChat(msg);
+    });
+  }
+</script>

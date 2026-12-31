@@ -1,22 +1,31 @@
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/plus-jakarta-sans";
 @import "@fontsource-variable/jetbrains-mono";
 @import "tailwindcss";
 
 @theme {
+  --color-canvas: #f8fafc;
+  --color-slate-deep: #0f172a;
+  --color-slate-term: #0b1220;
+  --color-slate-surface: #1e293b;
+  --color-emerald-live: #10b981;
+  --color-emerald-dark: #059669;
+  --color-accent-blue: #2563eb;
+  --color-accent-blue-dark: #1d4ed8;
+
+  /* Aliases kept compatible across subpages */
   --color-navy: #0f172a;
-  --color-navy-light: #162033;
-  --color-slate-term: #1e293b;
   --color-electric: #2563eb;
   --color-electric-hover: #1d4ed8;
   --color-emerald-brand: #10b981;
   --color-emerald-hover: #059669;
 
-  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 4px 12px -2px rgb(15 23 42 / 0.05);
-  --shadow-card-hover: 0 4px 8px -2px rgb(15 23 42 / 0.06), 0 12px 28px -6px rgb(15 23 42 / 0.1);
-  --shadow-terminal: 0 24px 60px -16px rgb(2 6 23 / 0.65), 0 0 0 1px rgb(255 255 255 / 0.08);
+  --shadow-subtle: 0 1px 2px 0 rgb(15 23 42 / 0.04);
+  --shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 4px 16px -4px rgb(15 23 42 / 0.06);
+  --shadow-card-hover: 0 8px 24px -6px rgb(15 23 42 / 0.1), 0 2px 6px -2px rgb(15 23 42 / 0.04);
+  --shadow-terminal: 0 20px 50px -18px rgb(2 6 23 / 0.55), 0 0 0 1px rgb(255 255 255 / 0.08);
 }
 
 @layer base {
@@ -24,9 +33,8 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     color: #0f172a;
-    background-color: #ffffff;
+    background-color: #f8fafc;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -44,26 +52,28 @@
 
   body {
     overflow-x: clip;
+    background-color: #f8fafc;
   }
 
   :focus-visible {
-    outline: 2px solid #2563eb;
+    outline: 2px solid #10b981;
     outline-offset: 2px;
   }
 }
 
-.hero-surface {
+/* Deep slate hero surface inspired by Vercel / Linear precision */
+.hero-dark {
   background-color: #0f172a;
   background-image:
-    radial-gradient(ellipse 65% 55% at 78% 18%, rgb(37 99 235 / 0.18), transparent 70%),
-    radial-gradient(ellipse 45% 45% at 15% 85%, rgb(16 185 129 / 0.09), transparent 70%);
+    radial-gradient(ellipse 60% 50% at 75% 15%, rgb(16 185 129 / 0.12), transparent 68%),
+    radial-gradient(ellipse 50% 45% at 18% 82%, rgb(37 99 235 / 0.11), transparent 70%);
 }
 
-.cta-surface {
+.cta-dark {
   background-color: #0f172a;
   background-image:
-    radial-gradient(ellipse 60% 80% at 90% 50%, rgb(37 99 235 / 0.16), transparent 65%),
-    radial-gradient(ellipse 40% 60% at 10% 10%, rgb(16 185 129 / 0.08), transparent 65%);
+    radial-gradient(ellipse 55% 80% at 88% 50%, rgb(16 185 129 / 0.12), transparent 65%),
+    radial-gradient(ellipse 45% 60% at 12% 15%, rgb(37 99 235 / 0.1), transparent 65%);
 }
 
 /* Native accessible details/summary FAQ transition */
@@ -74,7 +84,7 @@ details.faq-item > summary::-webkit-details-marker {
   display: none;
 }
 details.faq-item .faq-chevron {
-  transition: transform 0.22s ease;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 details.faq-item[open] .faq-chevron {
   transform: rotate(180deg);
@@ -93,18 +103,17 @@ details.faq-item .faq-body {
   }
 }
 
-/* Custom subtle scrollbars for code/table overflow */
+/* Subtle custom scrollbars for terminals and comparison tables */
 .clean-scroll::-webkit-scrollbar {
   height: 6px;
 }
 .clean-scroll::-webkit-scrollbar-track {
-  background: #f1f5f9;
-  border-radius: 9999px;
+  background: transparent;
 }
 .clean-scroll::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: rgb(148 163 184 / 0.35);
   border-radius: 9999px;
 }
 .clean-scroll::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: rgb(148 163 184 / 0.6);
 }

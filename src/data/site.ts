@@ -1,6 +1,6 @@
 export const SITE = {
-  name: 'Linuxjobsupport',
-  tagline: 'Real-Time Linux, Cloud & DevOps Job Support',
+  name: 'LinuxJobSupport',
+  tagline: '1-on-1 Linux, Cloud & DevOps Job Support',
   url: 'https://linuxjobsupport.com',
   email: 'support@linuxjobsupport.com',
   locale: 'en_US',
@@ -16,9 +16,111 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Home', href: '/' },
   { label: 'Services', href: '/services/' },
+  { label: 'Quick Fixes', href: '/#quick-fixes' },
   { label: 'Plans', href: '/#plans' },
   { label: 'FAQ', href: '/#faq' },
   { label: 'Contact', href: '/contact/' },
+];
+
+export interface TriageOption {
+  label: string;
+  contactValue: string;
+}
+
+export const TRIAGE_STACKS: TriageOption[] = [
+  { label: 'RHEL/Ubuntu', contactValue: 'RHEL / CentOS / Rocky / AlmaLinux' },
+  { label: 'AWS', contactValue: 'AWS Infrastructure (EC2 / IAM / VPC / EBS)' },
+  { label: 'Docker/K8s', contactValue: 'Docker / Kubernetes / EKS / OpenShift' },
+  { label: 'Bash/Ansible', contactValue: 'Bash / Shell Scripting & Automation' },
+  { label: 'Nginx/DB', contactValue: 'Web Servers (Nginx / Apache / HAProxy)' },
+];
+
+export const TRIAGE_URGENCIES: { label: string; shiftValue: string; planValue: string; note: string }[] = [
+  {
+    label: 'Urgent Live Ticket',
+    shiftValue: 'Immediate / Urgent P1 Triage',
+    planValue: 'hourly',
+    note: 'Connect as soon as the next slot opens',
+  },
+  {
+    label: 'Scheduled Task',
+    shiftValue: 'IST Day Shift (9 AM – 6 PM IST)',
+    planValue: 'weekly',
+    note: 'Plan ahead for releases or migrations',
+  },
+  {
+    label: 'Monthly Support',
+    shiftValue: 'UK / Europe Shift (GMT / CET)',
+    planValue: 'monthly',
+    note: 'Ongoing daily shift-aligned guidance',
+  },
+];
+
+export const TRUST_STRIP: { label: string; sub: string; icon: 'lock' | 'shield' | 'monitor' | 'clock' }[] = [
+  { label: '100% Confidential', sub: 'NDA ready on request', icon: 'lock' },
+  { label: 'Zero Credential Storage', sub: 'You stay logged in', icon: 'shield' },
+  { label: 'Screen-Share Mentoring', sub: 'Zoom, Teams & AnyDesk', icon: 'monitor' },
+  { label: '15-Min Response', sub: 'During active shift windows', icon: 'clock' },
+];
+
+export interface QuickFixCard {
+  id: string;
+  badge: string;
+  title: string;
+  command: string;
+  explanation: string;
+  whatsappTopic: string;
+}
+
+export const QUICK_FIXES: QuickFixCard[] = [
+  {
+    id: 'disk-full-lsof',
+    badge: 'Storage · lsof +L1',
+    title: 'Disk 100% Full / Deleted Open Files',
+    command: "sudo lsof +L1 | awk '{print $1, $2, $7, $9}' | column -t",
+    explanation: 'Spot deleted log files still held open by running processes consuming hidden disk space.',
+    whatsappTopic: 'Disk 100% Full / Deleted Open Files (lsof +L1)',
+  },
+  {
+    id: 'high-load-memory',
+    badge: 'Performance · ps aux',
+    title: 'High Load & Runaway Process',
+    command: 'ps aux --sort=-%mem | head -n 12',
+    explanation: 'Surface the top memory-hungry PIDs immediately before OOM killer terminates critical services.',
+    whatsappTopic: 'High Load & Runaway Process (ps aux --sort=-%mem)',
+  },
+  {
+    id: 'systemd-crash-triage',
+    badge: 'systemd · journalctl',
+    title: 'Systemd Service Crash Triage',
+    command: 'sudo journalctl -xeu nginx.service -n 50 --no-pager',
+    explanation: 'Pull the exact last 50 unit log entries and exit status codes after a failed start or reload.',
+    whatsappTopic: 'Systemd Service Crash Triage (journalctl -xeu)',
+  },
+  {
+    id: 'k8s-crashloop',
+    badge: 'Kubernetes · kubectl',
+    title: 'Kubernetes CrashLoopBackOff Logs',
+    command: 'kubectl logs -n prod <pod-name> --previous --tail=80',
+    explanation: 'Read logs from the terminated container instance that crashed right before the restart loop.',
+    whatsappTopic: 'Kubernetes CrashLoopBackOff Logs (kubectl logs --previous)',
+  },
+  {
+    id: 'nginx-502-upstream',
+    badge: 'Networking · ss -tulpn',
+    title: 'Nginx 502 Upstream Check',
+    command: "sudo ss -tulpn | grep -E ':(80|443|8080)' && sudo nginx -t",
+    explanation: 'Verify your backend socket is actually listening on the expected port and validate Nginx syntax.',
+    whatsappTopic: 'Nginx 502 Upstream Check (ss -tulpn)',
+  },
+  {
+    id: 'aws-ec2-ssh',
+    badge: 'AWS · EC2 SSH',
+    title: 'AWS EC2 SSH Permission / Network Check',
+    command: 'chmod 400 key.pem && ssh -vvv -o ConnectTimeout=8 -i key.pem ec2-user@<IP>',
+    explanation: 'Separate key permission errors from VPC route table, NACL, or security group timeouts in seconds.',
+    whatsappTopic: 'AWS EC2 SSH Permission or Network Timeout',
+  },
 ];
 
 export interface ExpertiseArea {
@@ -29,6 +131,8 @@ export interface ExpertiseArea {
   detailedDescription: string;
   tags: string[];
   icon: 'server' | 'terminal' | 'cloud' | 'containers' | 'network' | 'shield';
+  bentoSpan: string;
+  metricTag: string;
   scenarios: string[];
   tools: string[];
   sampleCommand: string;
@@ -45,6 +149,8 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
       'Hands-on guidance for day-to-day administration, change windows, and unexpected OS-level outages across Red Hat Enterprise Linux, Rocky Linux, AlmaLinux, CentOS, Ubuntu LTS, Debian, and Amazon Linux.',
     tags: ['LVM', 'SELinux', 'systemd', 'Patching', 'Kernel Tuning', 'Boot Recovery'],
     icon: 'server',
+    bentoSpan: 'lg:col-span-7',
+    metricTag: 'RHEL 7/8/9 · Ubuntu LTS',
     scenarios: [
       'Extending live LVM partitions and resolving XFS/ext4 filesystem corruption without losing production data',
       'Troubleshooting dracut, GRUB2, initramfs, and emergency mode boot failures after patching',
@@ -63,8 +169,10 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
     summary: 'Bash, Cron, AWK/SED, log rotation, and reliable backup automation built for maintainability.',
     detailedDescription:
       'Turn repetitive manual tasks and fragile cron jobs into idempotent, well-logged automation scripts. We also walk through Ansible playbooks and CI runner scripts when teams need multi-host consistency.',
-    tags: ['Bash', 'Cron', 'AWK / SED', 'Log Rotation', 'Backup Automation'],
+    tags: ['Bash', 'Cron', 'AWK / SED', 'Ansible', 'Backups'],
     icon: 'terminal',
+    bentoSpan: 'lg:col-span-5',
+    metricTag: 'Idempotent Scripts',
     scenarios: [
       'Debugging failing cron jobs caused by missing PATH, quoting bugs, or lockfile overlaps',
       'Parsing multi-gigabyte access and application logs using AWK, SED, grep, and jq pipelines',
@@ -73,7 +181,7 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
       'Configuring logrotate rules so disk usage stays bounded without dropping active file descriptors',
     ],
     tools: ['Bash 5', 'Cron / systemd timers', 'AWK & SED', 'jq', 'rsync', 'logrotate', 'Ansible', 'Python basics'],
-    sampleCommand: 'awk \'$9 ~ /^5/ {print $7}\' access.log | sort | uniq -c | sort -rn | head',
+    sampleCommand: "awk '$9 ~ /^5/ {print $7}' access.log | sort | uniq -c | sort -rn | head",
     outcome: 'Error-checked, auditable scripts ready for peer review and scheduled production execution.',
   },
   {
@@ -83,8 +191,10 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
     summary: 'EC2, IAM, VPC, S3, EBS, Auto Scaling, and CloudWatch setup, debugging, and cost-safe sizing.',
     detailedDescription:
       'Practical troubleshooting for cloud-hosted Linux workloads. Whether an instance fails status checks, a security group blocks traffic, or Terraform state drifts, we trace the issue layer by layer in real time.',
-    tags: ['EC2', 'IAM', 'VPC', 'S3', 'EBS', 'Auto Scaling', 'CloudWatch'],
+    tags: ['EC2', 'IAM', 'VPC', 'S3', 'EBS', 'CloudWatch'],
     icon: 'cloud',
+    bentoSpan: 'lg:col-span-5',
+    metricTag: 'AWS · Terraform',
     scenarios: [
       'Resolving EC2 SSH timeouts across VPC route tables, NACLs, security groups, and SSM Session Manager',
       'Expanding EBS volumes online, troubleshooting IOPS throttling, and fixing AMI launch failures',
@@ -103,8 +213,10 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
     summary: 'Pod troubleshooting, YAML manifests, Helm charts, Ingress routing, and CI/CD pipelines.',
     detailedDescription:
       'Fast, methodical support across containerized stacks and orchestrated clusters. We diagnose image build failures, crashing pods, RBAC rejections, networking policies, and deployment pipelines alongside you.',
-    tags: ['Pod Troubleshooting', 'YAML', 'Helm', 'Ingress', 'CI/CD'],
+    tags: ['CrashLoopBackOff', 'YAML', 'Helm', 'Ingress', 'CI/CD'],
     icon: 'containers',
+    bentoSpan: 'lg:col-span-7',
+    metricTag: 'EKS · OpenShift · Helm',
     scenarios: [
       'Investigating CrashLoopBackOff, ImagePullBackOff, OOMKilled, and Pending pod scheduling failures',
       'Debugging Helm release rollbacks, template rendering errors, and ConfigMap/Secret mount mismatches',
@@ -113,7 +225,7 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
       'Troubleshooting GitHub Actions, GitLab CI, and Jenkins runners deploying into EKS or OpenShift',
     ],
     tools: ['Docker', 'Kubernetes', 'Amazon EKS', 'OpenShift', 'Helm', 'kubectl', 'Argo CD', 'GitHub Actions / Jenkins'],
-    sampleCommand: 'kubectl describe pod -n prod app-7f9c6d4b5-xk2p9 | sed -n \'/Events:/,$p\'',
+    sampleCommand: "kubectl describe pod -n prod app-7f9c6d4b5-xk2p9 | sed -n '/Events:/,$p'",
     outcome: 'Workloads back to Ready status with clean manifests and repeatable CI/CD delivery.',
   },
   {
@@ -123,8 +235,10 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
     summary: 'Nginx, Apache, HAProxy, MySQL/PostgreSQL tuning, DNS, SSL/TLS, and Linux firewalls.',
     detailedDescription:
       'Resolve 502/504 gateway errors, slow SQL queries, certificate chain mistakes, and packet drops cleanly. We verify sockets, TLS handshakes, and query plans live so you leave with clear fixes.',
-    tags: ['Nginx', 'Apache', 'HAProxy', 'MySQL / PostgreSQL', 'DNS', 'SSL/TLS', 'Firewalls'],
+    tags: ['Nginx', 'HAProxy', 'MySQL / PostgreSQL', 'DNS', 'SSL/TLS', 'Firewalls'],
     icon: 'network',
+    bentoSpan: 'lg:col-span-6',
+    metricTag: '502/504 · TLS · SQL',
     scenarios: [
       'Diagnosing Nginx/Apache 502 Bad Gateway, 504 timeouts, upstream keepalive limits, and worker saturation',
       'Tuning HAProxy backends, health checks, sticky sessions, and TLS termination ciphers',
@@ -133,7 +247,7 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
       'Auditing nftables, iptables, firewalld, and ufw rules with tcpdump and ss packet-level tracing',
     ],
     tools: ['Nginx', 'Apache HTTPD', 'HAProxy', 'MySQL / MariaDB', 'PostgreSQL', 'BIND / Route 53', 'OpenSSL', 'firewalld / nftables'],
-    sampleCommand: 'ss -tulpn | grep -E \':(80|443|5432|3306)\' && nginx -t',
+    sampleCommand: "ss -tulpn | grep -E ':(80|443|5432|3306)' && nginx -t",
     outcome: 'Gateway latency reduced, TLS chains validated, and database throughput stabilized.',
   },
   {
@@ -143,8 +257,10 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
     summary: 'On-call P1 troubleshooting, server migration, security hardening, and performance bottlenecks.',
     detailedDescription:
       'Calm, structured technical pairing when stakes are high. From live P1 war rooms to zero-downtime host migrations and CIS baseline hardening, we help you execute cleanly under pressure.',
-    tags: ['P1 Troubleshooting', 'Migration', 'Hardening', 'Performance'],
+    tags: ['P1 Triage', 'Server Migration', 'CIS Hardening', 'Performance'],
     icon: 'shield',
+    bentoSpan: 'lg:col-span-6',
+    metricTag: 'P1 / P2 War-Room Ready',
     scenarios: [
       'Structured P1/P2 triage using USE/RED methods across CPU, memory, disk I/O, and network interfaces',
       'Planning cutover checklists, rsync/snapshot syncs, and fast DNS rollback plans for server migrations',
@@ -155,34 +271,6 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
     tools: ['perf', 'strace', 'iostat / vmstat', 'sar', 'auditd', 'OpenSSH', 'CIS Benchmarks', 'Prometheus / Grafana'],
     sampleCommand: 'iostat -xz 1 3 && vmstat -S M 1 3',
     outcome: 'Production stability restored with clear post-mortem notes and hardened defaults.',
-  },
-];
-
-export interface WorkflowStep {
-  number: string;
-  title: string;
-  description: string;
-  detail: string;
-}
-
-export const WORKFLOW_STEPS: WorkflowStep[] = [
-  {
-    number: '01',
-    title: 'Share Issue & Tech Stack',
-    description: 'Send a brief summary of your ticket, error message, distribution or cloud stack, and preferred shift window.',
-    detail: 'No passwords, SSH keys, or sensitive client data required.',
-  },
-  {
-    number: '02',
-    title: 'Connect 1-on-1 via Screen Share / Call',
-    description: 'Join a focused session over Zoom, Microsoft Teams, Google Meet, or AnyDesk while you keep full keyboard control.',
-    detail: 'Direct engineer-to-engineer troubleshooting — no ticket queues.',
-  },
-  {
-    number: '03',
-    title: 'Resolve & Learn Live',
-    description: 'Walk through diagnostics, validate the fix together, and understand the exact commands and verification checks.',
-    detail: 'Leave ready to explain the root cause clearly in your standup or RCA.',
   },
 ];
 
@@ -202,11 +290,11 @@ export interface SupportPlan {
 export const SUPPORT_PLANS: SupportPlan[] = [
   {
     id: 'hourly',
-    name: 'Hourly On-Demand Support',
+    name: 'Hourly On-Demand',
     priceLabel: 'Flexible Hourly',
     billingCycle: 'Pay only for sessions you book',
     idealFor: 'Urgent P1 incidents & one-off tickets',
-    description: 'Ideal when you are blocked on a specific production issue, failed deployment, or tricky script and need immediate live help.',
+    description: 'Ideal when you are blocked on a specific production issue, failed deployment, or tricky script and need live help right away.',
     features: [
       'Direct 1-on-1 troubleshooting session',
       'Screen share via Zoom, Teams, or AnyDesk',
@@ -218,12 +306,12 @@ export const SUPPORT_PLANS: SupportPlan[] = [
   },
   {
     id: 'weekly',
-    name: 'Weekly Sprint Support',
-    badge: 'Most Practical for Active Projects',
+    name: 'Weekly Sprint',
+    badge: 'Most Popular',
     priceLabel: 'Weekly Block',
     billingCycle: 'Dedicated hours across 5 working days',
     idealFor: 'Migrations, release weeks & heavy sprints',
-    description: 'Built for professionals navigating a high-pressure rollout, cloud migration, patching cycle, or backlog of Jira tickets.',
+    description: 'Built for engineers navigating a high-pressure rollout, cloud migration, patching cycle, or backlog of Jira tickets.',
     features: [
       'Scheduled daily check-ins + urgent escalation slot',
       'Priority scheduling across IST, UK, EU & US shifts',
@@ -236,7 +324,7 @@ export const SUPPORT_PLANS: SupportPlan[] = [
   },
   {
     id: 'monthly',
-    name: 'Monthly Dedicated Job Support',
+    name: 'Monthly Dedicated',
     priceLabel: 'Monthly Retainer',
     billingCycle: 'Predictable ongoing shift coverage',
     idealFor: 'Working engineers owning live environments',
@@ -261,8 +349,8 @@ export interface ComparisonRow {
 
 export const PLAN_COMPARISON: ComparisonRow[] = [
   { feature: 'Session format', hourly: '1-on-1 Screen Share / Call', weekly: '1-on-1 Screen Share / Call', monthly: '1-on-1 Screen Share / Call' },
-  { feature: 'Typical response window', hourly: 'As scheduled / urgent slot', weekly: 'Priority same-shift', monthly: 'Reserved shift window' },
-  { feature: 'Script / YAML / config review', hourly: 'During live session', weekly: 'Included async + live', monthly: 'Included async + live' },
+  { feature: 'Response window', hourly: '~15 min in active shift', weekly: 'Priority same-shift', monthly: 'Reserved shift window' },
+  { feature: 'Script / YAML / config review', hourly: 'During live session', weekly: 'Async + live included', monthly: 'Async + live included' },
   { feature: 'Time zone coverage', hourly: 'IST / UK / EU / US', weekly: 'IST / UK / EU / US', monthly: 'Aligned to your shift' },
   { feature: 'NDA & zero credential storage', hourly: 'Included', weekly: 'Included', monthly: 'Included' },
   { feature: 'Commitment', hourly: 'None (per session)', weekly: '1 week at a time', monthly: 'Month-to-month' },
@@ -300,7 +388,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'What time zones and shift timings do you cover?',
     answer:
-      'Sessions are scheduled across IST (India), UK (GMT/BST), Continental Europe (CET/CEST), and US/Canada shifts (EST, CST, and PST). When submitting a request on the contact page, simply select your shift window and preferred start time so we confirm exact availability before you commit.',
+      'Sessions are scheduled across IST (India), UK (GMT/BST), Continental Europe (CET/CEST), and US/Canada shifts (EST, CST, and PST). Use the Quick Ticket Triage card or contact page to pick your stack and shift window so we confirm availability promptly.',
   },
   {
     question: 'Which Linux distributions and cloud/DevOps platforms are supported?',
@@ -308,9 +396,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       'We cover RHEL 7/8/9, Rocky Linux, AlmaLinux, CentOS, Ubuntu LTS (18.04–24.04), Debian, Amazon Linux 2/2023, and SLES. On the cloud and DevOps side, we regularly support AWS (EC2, VPC, IAM, S3, EBS, EKS), Docker, Kubernetes, OpenShift, Helm, Terraform, Ansible, Nginx, Apache, HAProxy, MySQL, PostgreSQL, and CI/CD pipelines (GitHub Actions, GitLab CI, Jenkins).',
   },
   {
-    question: 'How does pricing work without contracts or hidden fees?',
+    question: 'How fast do you respond to urgent live Linux or DevOps tickets?',
     answer:
-      'All engagements are agreed upfront before a session starts based on your scope—Hourly On-Demand for isolated tickets, Weekly Sprint for focused release or migration weeks, or Monthly Dedicated for ongoing shift guidance. There are no surprise renewals, fake countdown discounts, or hidden platform fees.',
+      'During active IST, UK, and US shift windows, typical initial response time on WhatsApp is within 15 minutes. We confirm stack fit, availability, and transparent upfront scope before the call begins.',
   },
   {
     question: 'Is this ethical 1-on-1 mentoring rather than taking over my job?',

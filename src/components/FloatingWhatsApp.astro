@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+---
+
+<button
+  type="button"
+  id="floating-whatsapp-btn"
+  aria-label="Chat on WhatsApp for 1-on-1 Linux and DevOps job support"
+  class="group fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full bg-emerald-live px-3.5 py-2.5 text-[13px] font-semibold text-slate-950 shadow-[0_10px_28px_-6px_rgba(16,185,129,0.55)] ring-1 ring-emerald-300/60 transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-dark hover:text-white hover:shadow-[0_14px_32px_-6px_rgba(5,150,105,0.6)] sm:right-5 sm:bottom-5 sm:px-4 sm:py-2.5 cursor-pointer"
+>
+  <span class="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/80 opacity-75"></span>
+    <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-white"></span>
+  </span>
+  <Icon name="whatsapp" class="h-5 w-5 shrink-0" />
+  <span class="hidden sm:inline">WhatsApp Support</span>
+</button>
+
+<script>
+  import { openWhatsAppChat } from '../scripts/whatsapp';
+
+  document.getElementById('floating-whatsapp-btn')?.addEventListener('click', () => {
+    openWhatsAppChat(
+      'Hi LinuxJobSupport, I need 1-on-1 Linux / Cloud / DevOps job support. Are you available for a quick session?'
+    );
+  });
+</script>

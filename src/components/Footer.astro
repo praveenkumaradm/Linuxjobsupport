@@ -3,32 +3,32 @@ import { EXPERTISE_AREAS, NAV_ITEMS, SITE } from '../data/site';
 import Icon from './Icon.astro';
 ---
 
-<footer class="border-t border-slate-800 bg-navy text-slate-300">
+<footer class="border-t border-slate-800 bg-slate-deep text-slate-300">
   <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
     <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
       <div class="lg:col-span-4">
         <a href="/" class="inline-flex items-center gap-2.5 text-white">
-          <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-term ring-1 ring-slate-700/80">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M5 7l6 5-6 5" stroke="#10B981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M13 17h6" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" />
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-surface ring-1 ring-slate-700/80">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 7l6 5-6 5" stroke="#10B981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M13 17h6" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" />
             </svg>
           </span>
-          <span class="text-base font-bold tracking-tight">
-            Linux<span class="text-blue-400">jobsupport</span>
+          <span class="text-[15px] font-bold tracking-tight">
+            Linux<span class="text-emerald-400">Job</span>Support
           </span>
         </a>
         <p class="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
-          Real-time 1-on-1 troubleshooting and live mentoring for working Linux administrators, Cloud engineers, and DevOps professionals. Strict confidentiality, zero credential storage.
+          Real-time 1-on-1 troubleshooting and live mentoring for working Linux administrators, Cloud engineers, and DevOps professionals. Strict confidentiality and zero credential storage.
         </p>
         <div class="mt-5 flex flex-wrap gap-2">
-          <span class="inline-flex items-center gap-1.5 rounded-md bg-slate-term px-2.5 py-1 text-xs font-medium text-slate-300 ring-1 ring-slate-700/70">
-            <Icon name="lock" class="h-3.5 w-3.5 text-emerald-brand" />
+          <span class="inline-flex items-center gap-1.5 rounded-md bg-slate-surface px-2.5 py-1 font-mono text-[11px] font-medium text-slate-300 ring-1 ring-slate-700/70">
+            <Icon name="lock" class="h-3.5 w-3.5 text-emerald-400" />
             NDA Ready
           </span>
-          <span class="inline-flex items-center gap-1.5 rounded-md bg-slate-term px-2.5 py-1 text-xs font-medium text-slate-300 ring-1 ring-slate-700/70">
-            <Icon name="globe" class="h-3.5 w-3.5 text-blue-400" />
-            IST · UK · EU · US
+          <span class="inline-flex items-center gap-1.5 rounded-md bg-slate-surface px-2.5 py-1 font-mono text-[11px] font-medium text-slate-300 ring-1 ring-slate-700/70">
+            <Icon name="globe" class="h-3.5 w-3.5 text-slate-300" />
+            IST · UK · US
           </span>
         </div>
       </div>
@@ -62,20 +62,20 @@ import Icon from './Icon.astro';
       <div class="lg:col-span-3">
         <h2 class="text-xs font-semibold tracking-wider text-white uppercase">Connect</h2>
         <p class="mt-4 text-sm text-slate-400">
-          Need help with a live ticket, failed deployment, or scheduled maintenance window?
+          Facing a live ticket, failed deployment, or scheduled maintenance window?
         </p>
         <div class="mt-4 flex flex-col gap-2.5">
           <button
             type="button"
             id="footer-whatsapp-btn"
-            class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-brand px-4 py-2.5 text-sm font-semibold text-navy transition-colors hover:bg-emerald-hover hover:text-white cursor-pointer"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-live px-4 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-emerald-dark hover:text-white cursor-pointer"
           >
-            <Icon name="message" class="h-4 w-4" />
-            Start WhatsApp Chat
+            <Icon name="whatsapp" class="h-4 w-4" />
+            Chat on WhatsApp
           </button>
           <a
             href={`mailto:${SITE.email}`}
-            class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-700 bg-slate-term/60 px-4 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:border-slate-500 hover:text-white"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-700 bg-slate-surface/70 px-4 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:border-slate-500 hover:text-white"
           >
             <Icon name="mail" class="h-4 w-4 text-slate-400" />
             {SITE.email}
@@ -102,7 +102,7 @@ import Icon from './Icon.astro';
 
   document.getElementById('footer-whatsapp-btn')?.addEventListener('click', () => {
     openWhatsAppChat(
-      'Hello Linuxjobsupport team, I need 1-on-1 Linux / Cloud / DevOps job support. Could you share your next available slot?'
+      'Hi LinuxJobSupport, I need 1-on-1 Linux / Cloud / DevOps job support. Could you share your next available slot?'
     );
   });
 </script>

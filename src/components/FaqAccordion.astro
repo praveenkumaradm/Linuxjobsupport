@@ -9,12 +9,12 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<div class="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white shadow-card">
+<div class="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-subtle">
   {items.map((item, index) => (
     <details class="faq-item group" open={index === 0}>
-      <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4.5 text-left text-[15px] font-semibold text-navy transition-colors hover:bg-slate-50/70 sm:px-6 sm:py-5 sm:text-base">
+      <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4.5 text-left text-[15px] font-semibold text-slate-deep transition-colors hover:bg-canvas sm:px-6 sm:py-5 sm:text-base">
         <span>{item.question}</span>
-        <span class="faq-chevron flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-slate-100 text-slate-600 group-hover:bg-slate-200/70">
+        <span class="faq-chevron flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-canvas text-slate-600 transition-colors group-hover:border-slate-300 group-hover:text-slate-deep">
           <Icon name="chevron-down" class="h-4 w-4" />
         </span>
       </summary>

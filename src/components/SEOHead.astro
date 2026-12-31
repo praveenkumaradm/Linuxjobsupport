@@ -1,0 +1,109 @@
+---
+import { SITE, type FaqItem } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  keywords?: string;
+  canonicalPath?: string;
+  ogType?: 'website' | 'article';
+  noIndex?: boolean;
+  faqItems?: FaqItem[];
+}
+
+const {
+  title,
+  description,
+  keywords = 'Linux job support, DevOps job support, real-time Linux troubleshooting, AWS job support, Kubernetes job support, RHEL Ubuntu troubleshooting, 1-on-1 Linux mentoring',
+  canonicalPath = Astro.url.pathname,
+  ogType = 'website',
+  noIndex = false,
+  faqItems,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, SITE.url).href;
+const ogImageUrl = new URL(SITE.ogImage, SITE.url).href;
+
+const professionalServiceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: SITE.name,
+  description,
+  url: SITE.url,
+  email: SITE.email,
+  image: ogImageUrl,
+  serviceType: [
+    'Linux Job Support',
+    'DevOps Job Support',
+    'Real-Time Linux Troubleshooting',
+    'AWS Cloud Linux Infrastructure Support',
+    'Docker and Kubernetes EKS Troubleshooting',
+    'Shell Scripting and Ansible Automation Support',
+  ],
+  areaServed: [
+    { '@type': 'Country', name: 'India' },
+    { '@type': 'Country', name: 'United Kingdom' },
+    { '@type': 'Country', name: 'United States' },
+    { '@type': 'Country', name: 'Canada' },
+    { '@type': 'Place', name: 'Europe' },
+  ],
+  availableChannel: {
+    '@type': 'ServiceChannel',
+    serviceUrl: new URL('/contact/', SITE.url).href,
+    availableLanguage: ['English'],
+  },
+};
+
+const faqSchema =
+  faqItems && faqItems.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqItems.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer,
+          },
+        })),
+      }
+    : null;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0F172A" />
+<meta name="generator" content={Astro.generator} />
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="keywords" content={keywords} />
+<link rel="canonical" href={canonicalUrl} />
+<meta name="robots" content={noIndex ? 'noindex, nofollow' : 'index, follow'} />
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+<!-- Open Graph -->
+<meta property="og:type" content={ogType} />
+<meta property="og:locale" content={SITE.locale} />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:image:alt" content="LinuxJobSupport — 1-on-1 Linux, Cloud & DevOps Job Support" />
+
+<!-- Twitter Cards -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+
+<!-- Structured Data: ProfessionalService -->
+<script type="application/ld+json" set:html={JSON.stringify(professionalServiceSchema)} />
+
+<!-- Structured Data: FAQPage -->
+{faqSchema && (
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+)}
