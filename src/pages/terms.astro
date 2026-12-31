@@ -1,0 +1,92 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../data/site';
+
+const lastUpdated = 'December 31, 2026';
+---
+
+<Layout
+  title="Terms of Service — Linuxjobsupport"
+  description="Terms of service governing ethical 1-on-1 Linux, Cloud, and DevOps mentoring and troubleshooting sessions provided by Linuxjobsupport."
+  canonicalPath="/terms/"
+>
+  <section class="hero-surface py-12 text-white sm:py-16">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <p class="font-mono text-xs font-semibold tracking-widest text-emerald-400 uppercase">
+        Legal &amp; Ethical Standards
+      </p>
+      <h1 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        Terms of Service
+      </h1>
+      <p class="mt-3 text-sm text-slate-300">
+        Last updated: {lastUpdated}
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-white py-12 sm:py-16">
+    <div class="mx-auto max-w-4xl space-y-8 px-4 text-[15px] leading-relaxed text-slate-700 sm:px-6 lg:px-8">
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-800">
+        <p class="font-semibold text-navy">Ethical 1-on-1 Mentoring &amp; Troubleshooting</p>
+        <p class="mt-1.5">
+          {SITE.name} provides strictly ethical, educational, and collaborative technical guidance. We help professionals diagnose issues and strengthen their skills—we do not impersonate clients or operate unauthorized accounts.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold tracking-tight text-navy">1. Scope of Services</h2>
+        <p class="mt-2.5">
+          Services consist of real-time 1-on-1 technical mentoring, troubleshooting walkthroughs, configuration and script reviews, and architectural guidance covering Linux administration, cloud infrastructure, containers, networking, and DevOps workflows.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold tracking-tight text-navy">2. Ethical Use &amp; Non-Impersonation Policy</h2>
+        <p class="mt-2.5">
+          By booking a session, you agree that {SITE.name} will <strong>not</strong>:
+        </p>
+        <ul class="mt-2.5 list-disc space-y-1.5 pl-5">
+          <li>Impersonate you in job interviews, assessments, exams, or employer meetings.</li>
+          <li>Take remote custody of employer credentials, VPN accounts, or production SSH keys.</li>
+          <li>Assist with unauthorized access, security bypasses, or activities violating applicable laws or employment agreements.</li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold tracking-tight text-navy">3. Client Control &amp; Production Responsibility</h2>
+        <p class="mt-2.5">
+          You are solely responsible for ensuring that you have authorization to share sanitized diagnostics or seek external technical mentoring under your employer’s or client’s policies. Before applying any command, configuration change, migration, or rollback procedure to a production environment, you remain responsible for testing, backups, change approvals, and final execution.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold tracking-tight text-navy">4. Confidentiality &amp; Security Hygiene</h2>
+        <p class="mt-2.5">
+          Both parties agree to respect the confidentiality of technical discussions. You must never paste live passwords, access tokens, private keys, or regulated customer records into inquiry messages. We reserve the right to pause a session if unredacted secrets are exposed until they are closed or masked.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold tracking-tight text-navy">5. Scheduling, Fees &amp; Rescheduling</h2>
+        <p class="mt-2.5">
+          All rates, session durations, and shift windows (Hourly On-Demand, Weekly Sprint, or Monthly Dedicated) are agreed explicitly prior to work starting. If an emergency forces a reschedule, please notify us as early as possible over your confirmed communication channel so we can re-book a convenient slot.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold tracking-tight text-navy">6. No Warranty on Third-Party Outages</h2>
+        <p class="mt-2.5">
+          While we apply senior-level Linux and DevOps best practices during every session, services are provided on a best-effort advisory basis and cannot guarantee uptime for upstream cloud provider outages, hardware failures, or third-party software defects.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold tracking-tight text-navy">7. Questions</h2>
+        <p class="mt-2.5">
+          Questions about these terms or requests for a mutual NDA can be sent to{' '}
+          <a href={`mailto:${SITE.email}`} class="font-medium text-electric underline hover:text-electric-hover">{SITE.email}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

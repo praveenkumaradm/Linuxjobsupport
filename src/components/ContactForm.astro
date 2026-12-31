@@ -1,0 +1,323 @@
+---
+import { SHIFT_TIMING_OPTIONS, SITE, TECH_STACK_OPTIONS } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  defaultPlan?: string;
+}
+
+const { defaultPlan = '' } = Astro.props;
+---
+
+<div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-card sm:p-8">
+  <div class="mb-6 border-b border-slate-100 pb-5">
+    <h2 class="text-xl font-bold tracking-tight text-navy sm:text-2xl">
+      Book Support or Request a Callback
+    </h2>
+    <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+      Describe your issue briefly—no passwords, SSH keys, or client secrets. Clicking the button opens WhatsApp with your formatted summary ready to send.
+    </p>
+  </div>
+
+  <form id="support-inquiry-form" class="space-y-5" novalidate data-fallback-email={SITE.email} data-default-plan={defaultPlan}>
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="inquiry-name" class="mb-1.5 block text-sm font-medium text-slate-800">
+          Your Name <span class="text-red-600" aria-hidden="true">*</span>
+        </label>
+        <input
+          type="text"
+          id="inquiry-name"
+          name="name"
+          required
+          autocomplete="name"
+          placeholder="e.g., Arjun Mehta"
+          class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-navy placeholder:text-slate-400 transition-colors focus:border-electric focus:ring-2 focus:ring-electric/20 focus:outline-none"
+        />
+      </div>
+
+      <div>
+        <label for="inquiry-contact" class="mb-1.5 block text-sm font-medium text-slate-800">
+          Email or Phone <span class="text-red-600" aria-hidden="true">*</span>
+        </label>
+        <input
+          type="text"
+          id="inquiry-contact"
+          name="contact"
+          required
+          autocomplete="email"
+          placeholder="you@example.com or phone"
+          class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-navy placeholder:text-slate-400 transition-colors focus:border-electric focus:ring-2 focus:ring-electric/20 focus:outline-none"
+        />
+      </div>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="inquiry-stack" class="mb-1.5 block text-sm font-medium text-slate-800">
+          Tech Stack <span class="text-red-600" aria-hidden="true">*</span>
+        </label>
+        <select
+          id="inquiry-stack"
+          name="stack"
+          required
+          class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-navy transition-colors focus:border-electric focus:ring-2 focus:ring-electric/20 focus:outline-none"
+        >
+          <option value="" disabled selected>Select primary stack</option>
+          {TECH_STACK_OPTIONS.map((option) => (
+            <option value={option}>{option}</option>
+          ))}
+        </select>
+      </div>
+
+      <div>
+        <label for="inquiry-shift" class="mb-1.5 block text-sm font-medium text-slate-800">
+          Shift Timing <span class="text-red-600" aria-hidden="true">*</span>
+        </label>
+        <select
+          id="inquiry-shift"
+          name="shift"
+          required
+          class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-navy transition-colors focus:border-electric focus:ring-2 focus:ring-electric/20 focus:outline-none"
+        >
+          <option value="" disabled selected>Select shift window</option>
+          {SHIFT_TIMING_OPTIONS.map((option) => (
+            <option value={option}>{option}</option>
+          ))}
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label for="inquiry-plan" class="mb-1.5 block text-sm font-medium text-slate-800">
+        Support Option <span class="text-xs font-normal text-slate-500">(optional)</span>
+      </label>
+      <select
+        id="inquiry-plan"
+        name="plan"
+        class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-navy transition-colors focus:border-electric focus:ring-2 focus:ring-electric/20 focus:outline-none"
+      >
+        <option value="Not sure yet">Not sure yet — recommend best fit</option>
+        <option value="Hourly On-Demand Support">Hourly On-Demand Support</option>
+        <option value="Weekly Sprint Support">Weekly Sprint Support</option>
+        <option value="Monthly Dedicated Job Support">Monthly Dedicated Job Support</option>
+      </select>
+    </div>
+
+    <div>
+      <div class="mb-1.5 flex items-center justify-between gap-2">
+        <label for="inquiry-summary" class="block text-sm font-medium text-slate-800">
+          Issue Summary <span class="text-red-600" aria-hidden="true">*</span>
+        </label>
+        <span class="text-xs text-slate-500">Do not paste credentials or tokens</span>
+      </div>
+      <textarea
+        id="inquiry-summary"
+        name="summary"
+        required
+        rows="4"
+        placeholder="Briefly share the error message, environment (e.g., RHEL 9 / EKS / AWS EC2), and what you have already tried..."
+        class="w-full resize-y rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm leading-relaxed text-navy placeholder:text-slate-400 transition-colors focus:border-electric focus:ring-2 focus:ring-electric/20 focus:outline-none"
+      ></textarea>
+    </div>
+
+    <div id="inquiry-error" class="hidden rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert"></div>
+
+    <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
+      <button
+        type="submit"
+        id="inquiry-submit-whatsapp"
+        class="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-electric px-5 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-electric-hover cursor-pointer"
+      >
+        <Icon name="message" class="h-4 w-4" />
+        Send via WhatsApp
+      </button>
+
+      <button
+        type="button"
+        id="inquiry-email-fallback"
+        class="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 cursor-pointer"
+      >
+        <Icon name="mail" class="h-4 w-4 text-slate-500" />
+        Send via Email
+      </button>
+    </div>
+
+    <p class="flex items-center gap-1.5 text-xs text-slate-500">
+      <Icon name="lock" class="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+      Your inquiry is formatted locally in your browser. Zero tracking cookies or server-side form storage.
+    </p>
+  </form>
+
+  <div
+    id="inquiry-confirmation"
+    class="mt-6 hidden rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 text-sm text-slate-800 sm:p-5"
+    role="status"
+    aria-live="polite"
+  >
+    <div class="flex items-start gap-3">
+      <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-brand text-white">
+        <Icon name="check" class="h-3.5 w-3.5" />
+      </span>
+      <div class="min-w-0 flex-1">
+        <p class="font-semibold text-navy" id="inquiry-confirmation-title">Request formatted and ready</p>
+        <p class="mt-1 text-slate-600">
+          If your WhatsApp app or browser tab did not open automatically, copy the formatted summary below or email us directly at
+          <a href={`mailto:${SITE.email}`} class="font-medium text-electric underline hover:text-electric-hover">{SITE.email}</a>.
+        </p>
+        <pre
+          id="inquiry-preview-text"
+          class="mt-3 overflow-x-auto rounded-lg border border-emerald-200/80 bg-white p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap text-slate-700"
+        ></pre>
+        <div class="mt-3 flex flex-wrap gap-2.5">
+          <button
+            type="button"
+            id="inquiry-copy-btn"
+            class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 cursor-pointer"
+          >
+            <Icon name="copy" class="h-3.5 w-3.5" />
+            <span id="inquiry-copy-label">Copy Message</span>
+          </button>
+          <a
+            id="inquiry-email-direct"
+            href={`mailto:${SITE.email}`}
+            class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50"
+          >
+            <Icon name="mail" class="h-3.5 w-3.5" />
+            Open in Email App
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { openWhatsAppChat } from '../scripts/whatsapp';
+
+  const form = document.getElementById('support-inquiry-form') as HTMLFormElement | null;
+  const errorBox = document.getElementById('inquiry-error');
+  const confirmBox = document.getElementById('inquiry-confirmation');
+  const confirmTitle = document.getElementById('inquiry-confirmation-title');
+  const previewText = document.getElementById('inquiry-preview-text');
+  const copyBtn = document.getElementById('inquiry-copy-btn');
+  const copyLabel = document.getElementById('inquiry-copy-label');
+  const emailBtn = document.getElementById('inquiry-email-fallback');
+  const emailDirect = document.getElementById('inquiry-email-direct') as HTMLAnchorElement | null;
+  const planSelect = document.getElementById('inquiry-plan') as HTMLSelectElement | null;
+
+  // Pre-select support plan from URL query param (?plan=hourly|weekly|monthly)
+  const params = new URLSearchParams(window.location.search);
+  const planParam = params.get('plan')?.toLowerCase();
+  if (planSelect && planParam) {
+    const map: Record<string, string> = {
+      hourly: 'Hourly On-Demand Support',
+      weekly: 'Weekly Sprint Support',
+      monthly: 'Monthly Dedicated Job Support',
+    };
+    if (map[planParam]) {
+      planSelect.value = map[planParam];
+    }
+  }
+
+  let lastFormattedMessage = '';
+
+  const showError = (msg: string) => {
+    if (!errorBox) return;
+    errorBox.textContent = msg;
+    errorBox.classList.remove('hidden');
+  };
+
+  const clearError = () => {
+    if (!errorBox) return;
+    errorBox.textContent = '';
+    errorBox.classList.add('hidden');
+  };
+
+  const collectAndValidate = (): { message: string; subject: string } | null => {
+    if (!form) return null;
+    clearError();
+
+    const name = (form.elements.namedItem('name') as HTMLInputElement).value.trim();
+    const contact = (form.elements.namedItem('contact') as HTMLInputElement).value.trim();
+    const stack = (form.elements.namedItem('stack') as HTMLSelectElement).value.trim();
+    const shift = (form.elements.namedItem('shift') as HTMLSelectElement).value.trim();
+    const plan = (form.elements.namedItem('plan') as HTMLSelectElement).value.trim();
+    const summary = (form.elements.namedItem('summary') as HTMLTextAreaElement).value.trim();
+
+    if (!name || !contact || !stack || !shift || !summary) {
+      showError('Please fill in your name, email/phone, tech stack, shift timing, and a short issue summary.');
+      const firstInvalid = [
+        ['inquiry-name', name],
+        ['inquiry-contact', contact],
+        ['inquiry-stack', stack],
+        ['inquiry-shift', shift],
+        ['inquiry-summary', summary],
+      ].find(([, value]) => !value);
+      if (firstInvalid) {
+        document.getElementById(firstInvalid[0])?.focus();
+      }
+      return null;
+    }
+
+    const lines = [
+      'Linuxjobsupport — Support Request',
+      '--------------------------------',
+      `Name: ${name}`,
+      `Email / Phone: ${contact}`,
+      `Tech Stack: ${stack}`,
+      `Shift Timing: ${shift}`,
+      `Preferred Plan: ${plan || 'Not sure yet'}`,
+      '',
+      'Issue Summary:',
+      summary,
+    ];
+
+    return {
+      message: lines.join('\n'),
+      subject: `Support Request: ${stack} (${shift})`,
+    };
+  };
+
+  const showConfirmation = (title: string, message: string, subject: string) => {
+    const fallbackEmail = form?.dataset.fallbackEmail ?? 'support@linuxjobsupport.com';
+    lastFormattedMessage = message;
+    if (confirmTitle) confirmTitle.textContent = title;
+    if (previewText) previewText.textContent = message;
+    if (emailDirect) {
+      emailDirect.href = `mailto:${fallbackEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+    }
+    confirmBox?.classList.remove('hidden');
+  };
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const payload = collectAndValidate();
+    if (!payload) return;
+
+    showConfirmation('Opening WhatsApp with your summary', payload.message, payload.subject);
+    openWhatsAppChat(payload.message);
+  });
+
+  emailBtn?.addEventListener('click', () => {
+    const payload = collectAndValidate();
+    if (!payload) return;
+
+    const fallbackEmail = form?.dataset.fallbackEmail ?? 'support@linuxjobsupport.com';
+    showConfirmation('Email draft prepared', payload.message, payload.subject);
+    window.location.href = `mailto:${fallbackEmail}?subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(payload.message)}`;
+  });
+
+  copyBtn?.addEventListener('click', async () => {
+    if (!lastFormattedMessage) return;
+    try {
+      await navigator.clipboard.writeText(lastFormattedMessage);
+      if (copyLabel) copyLabel.textContent = 'Copied';
+      setTimeout(() => {
+        if (copyLabel) copyLabel.textContent = 'Copy Message';
+      }, 2000);
+    } catch {
+      if (copyLabel) copyLabel.textContent = 'Select & copy above';
+    }
+  });
+</script>
